@@ -1,2 +1,27 @@
-# industrial-ai-portfolio
-Industrial AI FDE portfolio | manufacturing workflow case study, AI-assisted decision notebook, and synthetic acceptance-test design.
+# 工业 AI / FDE 作品集
+
+聚焦制造业业务问题、AI 应用设计和实施验收。这里仅包含个人学习作品、脱敏概念说明和合成示例；不含任职公司的内部资料、真实生产数据或系统源码。
+
+## 01 · 制造业表单自动化：业务需求案例
+
+[阅读案例](case-study/pm-workflow.md)
+
+来自制造业工作中的真实需求经历：发现设备保养表单人工录入问题，提出拍照识别表头字段并上传系统的需求。具体技术开发与实施由 IT 承担。文档中的架构、异常规则与验收表是独立的演示方案，不代表公司实际实现或已经验证的成效。
+
+## 02 · 判断力笔记：AI 辅助决策原型
+
+[功能说明与本地运行方式](judgment-notebook/README.md) · [离线 HTML 文件](judgment-notebook/判断力笔记-离线版.html)
+
+一个个人元认知工具：记录事实、假设和反证，锁定预测及概率，以实际结果复盘，支持选择性 AI 辅助审阅及 JSON 备份。原型由本人提出目标与需求，使用 AI 辅助生成实现；不是独立手写生产代码。AI 接口仅在本地运行且须显式确认发送。
+
+## 03 · 工业检验报告智能录入：下一步验证计划
+
+[产品需求与验收用例](case-study/inspection-demo-design.md) · [合成用例 CSV](case-study/inspection-test-cases.csv)
+
+针对制造现场，把报告字段的提取与业务规则校验分离。此项是为求职准备的 AI 辅助设计草案，未实现 OCR/LLM 识别、未经过实际工厂验证，不是既往工作成果。
+
+## 使用边界
+
+- 演示数据均为虚构，不代表任何实际产品、供应商或工厂。
+- 不含 API 密钥、个人记录、内部系统文档和公司标识。
+- 不将个人原型或模拟验收设计包装成生产级交付经验。
