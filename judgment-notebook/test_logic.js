@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'), M=require('./logic.js');
+const note={event:'要不要投递',facts:'有一份JD',guess:'可能匹配',counter:'可能要独立写代码',experiment:'向招聘方核对',prediction:'周五前有初筛',due:'2027-01-08',p:60};
+let d=M.save(note,undefined,'x','2027-01-01T12:00:00Z');
+assert.equal(d.forecast.p,60);assert.equal(d.outcome,'');
+d=M.save({...note,p:10,prediction:'改写'},d,'x','2027-01-03T12:00:00Z');assert.equal(d.forecast.p,60);assert.equal(d.forecast.prediction,note.prediction);
+d=M.settle(d,'yes','得到初筛','2027-01-09T12:00:00Z');assert.equal(d.outcome,'yes');
+assert.ok(Math.abs(M.score([d])-0.16)<1e-10);
+assert.equal(M.score([M.settle(d,'unknown','','')]),null);
+assert.equal(M.restore(JSON.parse(JSON.stringify([d])))[0].forecast.p,60);
+assert.throws(()=>M.restore([{id:'x',event:'坏记录',forecast:{p:200}}]));
+assert.ok(M.preview(d).includes('有一份JD'));assert.ok(!M.preview(d).includes('得到初筛'));
+console.log('Decision state: save/edit/review, Brier, import and AI preview passed');
